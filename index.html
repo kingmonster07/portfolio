@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Portfolio</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1f1f29;
+      --muted: #5f6170;
+      --accent: #7c3aed;
+      --accent-soft: #f3e8ff;
+      --card-border: #ececf3;
+      --max-width: 1040px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: min(92%, var(--max-width));
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 4.5rem 0;
+    }
+
+    .section-title {
+      font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem);
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-text {
+      color: var(--muted);
+      max-width: 65ch;
+    }
+
+    .hero {
+      min-height: 75vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(180deg, #ffffff 0%, #faf7ff 100%);
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 1.2rem + 4vw, 4rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+
+    .accent {
+      color: var(--accent);
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 0.92rem + 0.35vw, 1.2rem);
+      color: var(--muted);
+      max-width: 60ch;
+    }
+
+    .hero-actions {
+      margin-top: 1.8rem;
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.1rem;
+      border-radius: 0.65rem;
+      border: 1px solid transparent;
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #6d28d9;
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      color: var(--accent);
+      border-color: #d8b4fe;
+      background: #ffffff;
+    }
+
+    .btn-secondary:hover {
+      background: var(--accent-soft);
+      text-decoration: none;
+    }
+
+    .projects-grid {
+      margin-top: 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .project-card {
+      border: 1px solid var(--card-border);
+      border-radius: 0.9rem;
+      padding: 1.2rem;
+      background: #ffffff;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(124, 58, 237, 0.1);
+      border-color: #d8b4fe;
+    }
+
+    .project-card h3 {
+      margin-bottom: 0.45rem;
+      font-size: 1.05rem;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-top: 0.8rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+    }
+
+    .contact-card {
+      margin-top: 1rem;
+      border: 1px solid var(--card-border);
+      background: #fcfaff;
+      border-radius: 0.9rem;
+      padding: 1rem 1.1rem;
+      max-width: 420px;
+    }
+
+    footer {
+      border-top: 1px solid var(--card-border);
+      padding: 1.2rem 0 2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .section {
+        padding: 3.2rem 0;
+      }
+
+      .hero {
+        min-height: 68vh;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <h1>Hello,  I'm <span class="accent">Julian Chapman</span>.</h1>
+      <p>
+        I build clean, thoughtful digital experiences and enjoy turning ideas into polished, user-friendly products.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">View Projects</a>
+        <a class="btn btn-secondary" href="#contact">Get in Touch</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="about" class="section">
+      <div class="container">
+        <h2 class="section-title">About</h2>
+        <p class="section-text">
+          I'm a creative and detail-oriented developer focused on building modern web interfaces.
+          I care about performance, accessibility, and intuitive design. I love collaborating with teams
+          and continuously learning new tools that improve how I create.
+        </p>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <h2 class="section-title">Projects</h2>
+        <p class="section-text">A few selected projects. Replace these with your real work.</p>
+        <div class="projects-grid">
+          <article class="project-card">
+            <h3>Project One</h3>
+            <p>Placeholder description for your first project. Add impact, technologies, and your role.</p>
+            <span class="tag">Web App</span>
+          </article>
+          <article class="project-card">
+            <h3>Project Two</h3>
+            <p>Placeholder description for your second project. Highlight a challenge and the solution.</p>
+            <span class="tag">Design + Code</span>
+          </article>
+          <article class="project-card">
+            <h3>Project Three</h3>
+            <p>Placeholder description for your third project. Share outcomes and measurable results.</p>
+            <span class="tag">Case Study</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container">
+        <h2 class="section-title">Contact</h2>
+        <p class="section-text">Want to collaborate or chat? Reach out by email.</p>
+        <div class="contact-card">
+          <strong>Email:</strong>
+          <a href="mailto:julianlc2@gmail.com">julianlc2@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© 2026 Julian Chapman. All rights reserved.</div>
+  </footer>
+</body>
+</html>
